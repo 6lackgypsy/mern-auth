@@ -5,9 +5,11 @@ import { useNavigate } from "react-router-dom"
 import { useAuthStore } from "../store/authStore"
 
 const EmailVerificationPage = () => {
-  const [code, setCode] = useState(["", "", "", "", "", ""])
-  const inputRefs = useRef([])
   const navigate = useNavigate()
+
+  const [code, setCode] = useState(["", "", "", "", "", ""])
+
+  const inputRefs = useRef([])
 
   const { error, isLoading, verifyEmail } = useAuthStore()
 
@@ -20,6 +22,7 @@ const EmailVerificationPage = () => {
       for (let i = 0; i < 6; i++) {
         newCode[i] = pastedCode[i] || ""
       }
+
       setCode(newCode)
 
       const lastFilledIndex = newCode.findLastIndex((digit) => digit !== "")
@@ -44,7 +47,9 @@ const EmailVerificationPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+
     const verificationCode = code.join("")
+
     try {
       await verifyEmail(verificationCode)
       navigate("/")
@@ -79,13 +84,13 @@ const EmailVerificationPage = () => {
             {code.map((digit, index) => (
               <input
                 key={index}
-                ref={(el) => (inputRefs.current[index] = el)}
                 type="text"
                 maxLength="6"
+                className="w-12 h-12 text-center text-2xl font-bold bg-gray-700 text-white border-2 border-gray-600 rounded-lg focus:border-green-500 focus:outline-none"
+                ref={(el) => (inputRefs.current[index] = el)}
                 value={digit}
                 onChange={(e) => handleChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
-                className="w-12 h-12 text-center text-2xl font-bold bg-gray-700 text-white border-2 border-gray-600 rounded-lg focus:border-green-500 focus:outline-none"
               />
             ))}
           </div>

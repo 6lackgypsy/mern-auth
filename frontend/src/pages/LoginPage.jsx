@@ -13,6 +13,7 @@ const LoginPage = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault()
+
     await login(email, password)
   }
 
@@ -42,7 +43,6 @@ const LoginPage = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-
           <div className="flex items-center mb-6">
             <Link
               to="/forgot-password"
